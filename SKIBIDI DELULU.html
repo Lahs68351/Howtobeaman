@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>How To Be A Man — Interactive</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Ccircle cx='32' cy='16' r='8' fill='%23ffd7b5'/%3E%3Cpath d='M32 24 L32 44 M32 28 L22 36 M32 28 L42 36' stroke='%23000' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<style>
+:root{
+  --bg-dark: #0f0f10;
+  --panel: rgba(0,0,0,0.6);
+  --accent: #d39b6a;
+  --hud: rgba(255,255,255,0.07);
+  --glass: rgba(255,255,255,0.03);
+}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg-dark);color:#fff}
+body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(211,155,106,0.06), transparent 12%),
+    radial-gradient(circle at 80% 30%, rgba(211,155,106,0.04), transparent 10%),
+    linear-gradient(180deg,#0b0b0c 0%, #141210 100%);
+  background-size: cover;
+  scroll-behavior: smooth;
+}
+
+header{
+  position:fixed;left:0;right:0;top:0;height:64px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0.5));
+  display:flex;align-items:center;justify-content:space-between;padding:8px 18px;z-index:100;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+}
+.brand{font-weight:700; font-size:18px; color:var(--accent)}
+nav { display:flex; gap:10px; align-items:center; }
+nav a{ color:#fff; text-decoration:none; padding:8px 12px; border-radius:10px; font-size:14px }
+nav a:hover{ background:rgba(255,255,255,0.03) }
+
+.header-controls { display:flex; gap:8px; align-items:center; }
+.btn { background:var(--panel); border:1px solid rgba(255,255,255,0.06); padding:8px 10px; color:#fff; border-radius:8px; cursor:pointer }
+.btn:active{ transform:translateY(1px) }
+
+main{ padding-top:84px; padding-bottom:40px; }
+
+section{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:36px 18px; }
+.card{ width:min(1100px,94vw); background:var(--panel); border-radius:14px; padding:22px; box-shadow:0 12px 40px rgba(0,0,0,0.6); border:1px solid rgba(255,255,255,0.03) }
+
+h1{ margin:0 0 8px; font-size:clamp(20px,3.6vw,36px); color:#fff }
+p{ margin:0 0 8px; font-size:clamp(14px,1.9vw,18px); color:#eee; line-height:1.5 }
+
+.steps { display:flex; gap:12px; flex-wrap:wrap; margin-top:10px }
+.step { flex:1 1 220px; background:var(--glass); padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.03) }
+.step h3 { margin:0 0 6px; font-size:16px; color:var(--accent) }
+
+.game-area{ text-align:center }
+canvas{ display:block; margin:14px auto; background: linear-gradient(#79baf0,#5fa1e6); border-radius:12px; border:3px solid rgba(255,255,255,0.06) }
+.hud{ display:flex; gap:10px; justify-content:center; margin-top:6px; flex-wrap:wrap }
+.hud .box{ background:var(--hud); padding:8px 12px; border-radius:10px; font-weight:600 }
+
+.controls{ text-align:center; margin-top:8px; color:#ddd }
+
+.overlay{ position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); background:rgba(0,0,0,0.6); padding:18px; border-radius:12px; display:none; z-index:200; font-size:20px; font-weight:700 }
+.overlay.show{ display:block }
+
+footer{ text-align:center; padding:18px 6px; color:#bbb; font-size:13px }
+
+/* Slideshow */
+.slideshow{ display:flex; gap:16px; flex-wrap:wrap; align-items:flex-start }
+.slide{ flex:1 1 420px; min-width:280px; background:var(--glass); padding:12px; border-radius:10px; opacity:0; transition:opacity 0.5s ease; }
+.slideshow-controls{ margin-top:10px; display:flex; gap:8px; justify-content:center; }
+
+@media (max-width:800px){
+  canvas{ width:94vw; height:56vw }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">How To Be A Man</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#howto">How To</a>
+    <a href="#aim">Aim (Game)</a>
+    <a href="#slides">Slides</a>
+  </nav>
+  <div class="header-controls">
+    <button id="fullscreenBtn" class="btn" title="Fullscreen (F)">🖵 Fullscreen</button>
+    <button id="muteBtn" class="btn" title="Mute (M)">🔊 Sound</button>
+    <button id="pauseBtn" class="btn" title="Pause (P)">⏯️ Pause</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <div class="card">
+      <h1>Welcome</h1>
+      <p>This is your interactive guide: clear steps, a goal-oriented game, and a slideshow presentation.</p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap">
+        <a href="#howto" class="btn" style="background:linear-gradient(90deg,var(--accent),#e7b48a); color:#001">Read Steps →</a>
+        <a href="#aim" class="btn">Play Game →</a>
+        <a href="#slides" class="btn">View Slides →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO STEPS -->
+  <section id="howto">
+    <div class="card">
+      <h1>How to Be a Man — Steps</h1>
+      <p>Short, practical steps. Use these as a daily checklist — repeat, reflect, improve.</p>
+      <div class="steps">
+        <div class="step"><h3>1. Build Discipline</h3><p>Create tiny daily habits: wake time, exercise, study. Small wins compound.</p></div>
+        <div class="step"><h3>2. Take Responsibility</h3><p>Own your choices and outcomes. Apologize, fix, and learn.</p></div>
+        <div class="step"><h3>3. Practice Integrity</h3><p>Keep promises, speak truthfully, and be consistent when no one watches.</p></div>
+        <div class="step"><h3>4. Strengthen Body & Mind</h3><p>Train physically, read, and prioritize sleep and nutrition.</p></div>
+        <div class="step"><h3>5. Serve & Protect</h3><p>Look after those weaker than you. Help without seeking credit.</p></div>
+        <div class="step"><h3>6. Grow Constantly</h3><p>Set goals, measure progress, iterate. Be a student of life.</p></div>
+      </div>
+      <p style="margin-top:14px; font-size:14px; color:#ddd">Tip: Keep one step as a focus each month. Measure with a simple daily checklist.</p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="aim">
+    <div class="card game-area">
+      <h1>Stickman Runner — Goal: Reach the Flag</h1>
+      <p style="margin-bottom:6px">Collect coins to level up. Reach the flag at the end of each level to progress.</p>
+
+      <button id="startGameBtn" class="btn" style="margin-bottom:12px">▶ Start Game</button>
+
+      <canvas id="gameCanvas" width="1000" height="420"></canvas>
+
+      <div class="hud">
+        <div class="box">Score: <span id="score">0</span></div>
+        <div class="box">Level: <span id="level">1</span></div>
+        <div class="box">To Next: <span id="toNext">8</span></div>
+        <div class="box">Lives: <span id="lives">3</span></div>
+      </div>
+
+      <div class="controls">Controls: ← / → or A / D to run, ↑ / W / Space to jump. P = Pause, M = Mute, F = Fullscreen.</div>
+    </div>
+  </section>
+
+  <!-- SLIDESHOW -->
+  <section id="slides">
+    <div class="card slideshow">
+      <div id="presentation">
+        <div class="slide"><h2>Slide 1</h2><p>Discipline is key to success.</p></div>
+        <div class="slide"><h2>Slide 2</h2><p>Take responsibility for your actions.</p></div>
+        <div class="slide"><h2>Slide 3</h2><p>Respect yourself and others.</p></div>
+        <div class="slide"><h2>Slide 4</h2><p>Help without expecting anything in return.</p></div>
+      </div>
+      <div class="slideshow-controls">
+        <button id="prevSlide" class="btn">◀ Prev</button>
+        <button id="nextSlide" class="btn">Next ▶</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="overlay" class="overlay">Paused</div>
+
+<footer>Save this file and open it in your browser. Slides auto-advance every 5 seconds.</footer>
+
+<script>
+/* ---------------------------
+  Embedded stickman data URL
+--------------------------- */
+const stickmanDataURL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbAAAAHgCAYAAADEw..."; // shortened for brevity
+
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width, H = canvas.height;
+
+const overlay = document.getElementById('overlay');
+const scoreEl = document.getElementById('score');
+const levelEl = document.getElementById('level');
+const toNextEl = document.getElementById('toNext');
+const livesEl = document.getElementById('lives');
+
+let paused = false, muted = false, gameStarted=false;
+
+const SND = {
+  coin: "https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg",
+  jump: "https://actions.google.com/sounds/v1/cartoon/slide_whistle_to_drum_hit.ogg",
+  hit:  "https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg",
+  flag: "https://actions.google.com/sounds/v1/alarms/beep_short.ogg"
+};
+
+function playSfx(url){ if(muted) return; const a=new Audio(url); a.volume=0.9; a.play().catch(()=>{}); }
+
+const stickImg = new Image(); stickImg.src = stickmanDataURL;
+let stickLoaded=false; stickImg.onload=()=>{stickLoaded=true;};
+
+const GROUND=80, gravity=0.9;
+const player={x:120,y:H-GROUND-60,w:40,h:60,vy:0,speed:6,onGround:true,runCycle:0,facing:1};
+let score=0, level=1, coinsCollected=0, coinsToNext=8, lives=3;
+let coins=[], enemies=[], flags=[], params={};
+let coinTimer=0, enemyTimer=0;
+
+function levelParams(lv){
+  return { bg:['#87ceeb','#79b2d6','#6fa0c3'][Math.min(lv-1,2)]||'#6fa0c3', coinSpeed:3+lv*0.6, enemySpeed:3.5+lv*0.9, coinEvery:Math.max(900-lv*60,420), enemyEvery:Math.max(1600-lv*100,700), goalX:1600+(lv-1)*600 };
+}
+
+function drawGround(){ ctx.fillStyle='#2a8f2a'; ctx.fillRect(0,H-GROUND,W,GROUND); ctx.fillStyle='rgba(0,0,0,0.12)'; for(let x=0;x<W;x+=36) ctx.fillRect(x,H-GROUND,18,6); }
+function drawCoins(){ ctx.fillStyle='gold'; for(const c of coins){ ctx.beginPath(); ctx.arc(c.x,c.y,c.r,0,Math.PI*2); ctx.fill(); ctx.fillStyle='rgba(255,255,255,0.45)'; ctx.beginPath(); ctx.arc(c.x-3,c.y-3,c.r*0.32,0,Math.PI*2); ctx.fill(); ctx.fillStyle='gold'; } }
+function drawEnemies(){ ctx.fillStyle='#e74c3c'; for(const e of enemies) ctx.fillRect(e.x,e.y,e.w,e.h); }
+function drawFlag(f){ ctx.fillStyle='#fff'; ctx.fillRect(f.x-4,f.y-30,8,32); ctx.fillStyle='cyan'; ctx.beginPath(); ctx.moveTo(f.x,f.y-30); ctx.lineTo(f.x+24,f.y-18); ctx.lineTo(f.x,f.y-6); ctx.fill(); }
+
+function drawStickman(px,py,moving,facing){
+  if(!stickLoaded){ ctx.strokeStyle='#111'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(px+19,py+12,10,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(px+19,py+22); ctx.lineTo(px+19,py+44); ctx.stroke(); ctx.beginPath(); ctx.moveTo(px+19,py+28); ctx.lineTo(px-2,py+38); ctx.moveTo(px+19,py+28); ctx.lineTo(px+40,py+38); ctx.stroke(); ctx.beginPath(); ctx.moveTo(px+19,py+44); ctx.lineTo(px+4,py+64); ctx.moveTo(px+19,py+44); ctx.lineTo(px+34,py+64); ctx.stroke(); return; }
+  if(moving) player.runCycle+=0.22; else player.runCycle*=0.8;
+  const frame=Math.floor(player.runCycle)%3;
+  const frames=[{ox:-4,oy:0,rot:-0.12},{ox:0,oy:0,rot:0},{ox:4,oy:0,rot:0.12}];
+  const f=frames[Math.abs(frame)];
+  ctx.save();
+  if(facing<0){ ctx.translate(px+player.w/2,0); ctx.scale(-1,1); ctx.translate(-(px+player.w/2),0); }
+  ctx.translate(px+player.w/2+f.ox, py+20+f.oy); ctx.rotate(f.rot); ctx.drawImage(stickImg,-player.w/2,-20,player.w,player.h); ctx.restore();
+  ctx.fillStyle='rgba(0,0,0,0.12)'; ctx.beginPath(); ctx.ellipse(px+player.w/2,py+player.h+6,28,8,0,0,Math.PI*2); ctx.fill();
+}
+
+function spawnCoin(){ coins.push({x:W+80,y:H-GROUND-(60+Math.random()*120),r:10}); }
+function spawnEnemy(){ enemies.push({x:W+80,y:H-GROUND-22,w:32,h:22}); }
+function spawnFlag(goalX){ flags=[{x:goalX,y:H-GROUND}]; }
+function rectCircle(px,py,pw,ph,cx,cy,r){ const nx=Math.max(px,Math.min(cx,px+pw)); const ny=Math.max(py,Math.min(cy,py+ph)); const dx=cx-nx,dy=cy-ny; return dx*dx+dy*dy<=r*r; }
+function rectRect(a,b){ return !(a.x+a.w<b.x || a.x>b.x+b.w || a.y+a.h<b.y); }
+function updateHUD(){ scoreEl.textContent=score; levelEl.textContent=level; toNextEl.textContent=Math.max(0,coinsToNext-coinsCollected); livesEl.textContent=lives; }
+
+const keys={};
+addEventListener('keydown', e=>{
+  keys[e.key]=true;
+  if(gameStarted && (e.key==='ArrowUp'||e.key==='w'||e.key===' ') && player.onGround && !paused){ player.vy=-15; player.onGround=false; playSfx(SND.jump);}
+  if(e.key.toLowerCase()==='p') togglePause();
+  if(e.key.toLowerCase()==='m') toggleMute();
+  if(e.key.toLowerCase()==='f') toggleFullscreen();
+});
+addEventListener('keyup', e=>{ keys[e.key]=false; });
+
+document.getElementById('pauseBtn').onclick=togglePause;
+document.getElementById('muteBtn').onclick=toggleMute;
+document.getElementById('fullscreenBtn').onclick=toggleFullscreen;
+document.getElementById('startGameBtn').onclick=()=>{ gameStarted=true; overlay.classList.remove('show'); };
+
+function togglePause(){ paused=!paused; overlay.textContent=paused?'Paused':''; overlay.classList.toggle('show',paused); }
+function toggleMute(){ muted=!muted; document.getElementById('muteBtn').textContent=muted?'🔇 Muted':'🔊 Sound'; }
+function toggleFullscreen(){ const el=document.documentElement; if(!document.fullscreenElement){ (el.requestFullscreen||el.webkitRequestFullscreen).call(el); document.getElementById('fullscreenBtn').textContent='🔙 Exit FS'; } else { (document.exitFullscreen||document.webkitExitFullscreen).call(document); document.getElementById('fullscreenBtn').textContent='🖵 Fullscreen'; } }
+
+function levelUp(){ level++; coinsCollected=0; coinsToNext=8+(level-1)*4; params=levelParams(level); overlay.textContent=`Level ${level}!`; overlay.classList.add('show'); setTimeout(()=>{overlay.classList.remove('show');},1100); spawnFlag(params.goalX); playSfx(SND.flag); }
+
+params=levelParams(level); spawnFlag(params.goalX); updateHUD();
+
+let last=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt=Math.min(40,now-last); last=now;
+  if(!gameStarted || paused) return;
+
+  coinTimer+=dt; enemyTimer+=dt;
+  if(coinTimer>=params.coinEvery){ coinTimer=0; spawnCoin(); }
+  if(enemyTimer>=params.enemyEvery){ enemyTimer=0; spawnEnemy(); }
+
+  const moving=!!(keys['ArrowLeft']||keys['a']||keys['ArrowRight']||keys['d']);
+  if(keys['ArrowLeft']||keys['a']){ player.x=Math.max(8,player.x-player.speed); player.facing=-1; }
+  if(keys['ArrowRight']||keys['d']){ player.x=Math.min(W-player.w-8,player.x+player.speed); player.facing=1; }
+
+  player.y+=player.vy;
+  if(player.y+player.h>=H-GROUND){ player.y=H-GROUND-player.h; player.vy=0; player.onGround=true; } else { player.vy+=gravity; player.onGround=false; }
+
+  coins.forEach(c=>c.x-=params.coinSpeed);
+  enemies.forEach(e=>e.x-=params.enemySpeed);
+
+  for(let i=coins.length-1;i>=0;i--){ if(rectCircle(player.x,player.y,player.w,player.h,coins[i].x,coins[i].y,coins[i].r)){ score+=10; coinsCollected++; playSfx(SND.coin); coins.splice(i,1); if(coinsCollected>=coinsToNext) levelUp(); } else if(coins[i].x<-40) coins.splice(i,1); }
+
+  for(let i=enemies.length-1;i>=0;i--){ if(rectRect(player,enemies[i])){ score=Math.max(0,score-20); playSfx(SND.hit); enemies.splice(i,1); lives--; if(lives<=0){ paused=true; overlay.textContent='Game Over — Refresh to play again'; overlay.classList.add('show'); } } else if(enemies[i].x<-60) enemies.splice(i,1); }
+
+  if(flags.length && player.x+player.w>flags[0].x-10){ levelUp(); player.x=120; coins=[]; enemies=[]; spawnFlag(params.goalX); }
+
+  ctx.clearRect(0,0,W,H); ctx.fillStyle=params.bg; ctx.fillRect(0,0,W,H);
+  drawGround(); drawCoins(); drawEnemies(); flags.forEach(f=>drawFlag(f)); drawStickman(player.x,player.y,moving,player.facing);
+  updateHUD();
+}
+requestAnimationFrame(loop);
+
+/* Slideshow */
+let currentSlide=0;
+const slides=document.querySelectorAll('#presentation .slide');
+function showSlide(index){ slides.forEach((s,i)=>s.style.opacity=(i===index?1:0)); }
+showSlide(currentSlide);
+document.getElementById('prevSlide').onclick=()=>{ currentSlide=(currentSlide-1+slides.length)%slides.length; showSlide(currentSlide); };
+document.getElementById('nextSlide').onclick=()=>{ currentSlide=(currentSlide+1)%slides.length; showSlide(currentSlide); };
+setInterval(()=>{ currentSlide=(currentSlide+1)%slides.length; showSlide(currentSlide); },5000);
+</script>
+</body>
+</html>
